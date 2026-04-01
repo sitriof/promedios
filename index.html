@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Promedio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f4f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #43a047;
+    }
+
+    .resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .error {
+      color: red;
+    }
+
+    .success {
+      color: #1b5e20;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Calculadora de Promedio</h2>
+
+  <label>Promedio acumulado actual:</label>
+  <input type="number" id="promedioActual" step="0.01">
+
+  <label>Créditos acumulados:</label>
+  <input type="number" id="creditosActuales">
+
+  <label>Promedio del semestre:</label>
+  <input type="number" id="promedioSemestre" step="0.01">
+
+  <label>Créditos del semestre:</label>
+  <input type="number" id="creditosSemestre">
+
+  <button onclick="calcularPromedio()">Calcular nuevo promedio</button>
+
+  <div id="resultado" class="resultado"></div>
+</div>
+
+<script>
+function calcularPromedio() {
+  const promedioActual = parseFloat(document.getElementById("promedioActual").value);
+  const creditosActuales = parseInt(document.getElementById("creditosActuales").value);
+  const promedioSemestre = parseFloat(document.getElementById("promedioSemestre").value);
+  const creditosSemestre = parseInt(document.getElementById("creditosSemestre").value);
+
+  const resultado = document.getElementById("resultado");
+
+  if (isNaN(promedioActual) || isNaN(creditosActuales) ||
+      isNaN(promedioSemestre) || isNaN(creditosSemestre)) {
+    resultado.innerHTML = "❌ Ingresa valores válidos";
+    resultado.className = "resultado error";
+    return;
+  }
+
+  const totalCreditos = creditosActuales + creditosSemestre;
+  const nuevoPromedio =
+    ((promedioActual * creditosActuales) +
+     (promedioSemestre * creditosSemestre)) / totalCreditos;
+
+  resultado.innerHTML = `
+    Nuevo promedio: ${nuevoPromedio.toFixed(2)} <br>
+    Total créditos: ${totalCreditos}
+  `;
+  resultado.className = "resultado success";
+}
+</script>
+
+</body>
+</html>
